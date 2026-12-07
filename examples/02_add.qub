@@ -1,0 +1,14 @@
+use "io"
+
+fn add(a: i32, b: i32) -> i32
+    var r: i32 = a;
+    r += b;
+    return r;
+end
+
+fn main() -> i32
+    var x: i32 = 0;
+    x = add(2, 3);
+    print(x);
+    return 0;
+end
