@@ -21,7 +21,8 @@ This means both `print(x)` and `print(x);` are valid (in my examples i used semi
 2. [Variables](#variables)
 3. [Functions](#functions)
 
-#### 1. Hello World {#hello-world}
+<a id="hello-world"></a>
+#### 1. Hello World
 First we need to include the `io` library. We include external libraries with the keyword `use`.
 ```qub
 use "io"
@@ -33,7 +34,8 @@ end
 ```
 Main is our entry point. The `->` after the function name specifies the return type. For main, its `i32`.
 
-#### 2. Variables {#variables}
+<a id="variables"></a>
+#### 2. Variables
 Using variables in qub is straight forward. You declare a variable with the `var` keyword, followed by the variable name, type and initial value.
 ```qub
 fn main() -> i32
@@ -54,7 +56,8 @@ There are many variable types in qub.
 | u8 | char |
 | *u8 | *char (string) |
 
-#### 3. Functions {#functions}
+<a id="functions"></a>
+#### 3. Functions
 We can declare functions with the `fn` keyword as we could see in the previous example for main. After the function name, we list our input variables and we separate them with a comma.
 After the variable name with a colon we specify the type; for example `fn add(a: i32, b: i32) -> i32`. After the function head, we have our body.
 The indentation is optional, blocks are denoted with `end` keyword. Before we hit the `end` keyword, we need to return from a function, otherwise we get an error.
