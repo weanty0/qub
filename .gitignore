@@ -1,5 +1,3 @@
-nob
-nob.old
-**qub
-
-bin
+./nob
+./nob.old
+build/bin
