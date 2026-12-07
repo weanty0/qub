@@ -10,10 +10,10 @@ void qub_run(int argc, char **argv) {
 __attribute__((naked, noreturn))
 void _qub_entry(void) {
     asm(
-        "xor %ebp, %epb\n"
+        "xor %ebp, %ebp\n"
         "mov (%rsp), %rdi\n"
         "lea 8(%rsp), %rsi\n"
-        "and 16-$, %rsp\n"
+        "and $-16, %rsp\n"
         "call qub_run\n"
     );
 }

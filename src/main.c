@@ -2,5 +2,5 @@
 
 int main(int argc, char **argv) {
     printf("Gay\n");
-    return 0;
+    return 7;
 }

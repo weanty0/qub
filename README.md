@@ -3,9 +3,10 @@ A language and a single-passthrough compiler. This project uses the [nob](https:
 
 ### Getting Started
 ```bash
-cc ./build/nob.c -o nob
-./nob
+make nob
 ```
+The environment variables for nob are stored in `build/nob/env.h`. Feel free to edit it to your liking.
+To clean up aka delete the built binaries, obj files, static / dynamic libraries, use `make cleanup`.
 
 ### Requirements
 - A c compiler
