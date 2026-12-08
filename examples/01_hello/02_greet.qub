@@ -1,0 +1,6 @@
+fn main() -> i32
+    var name: *u8;
+    rt_read(0, name, 128);
+    rt_write(name);
+    return 0;
+end

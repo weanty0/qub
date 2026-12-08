@@ -9,20 +9,6 @@ macro emit_data [ln] {
     \}
 }
 
-; headache
-macro emit_str_arg [bytes] {
-    common
-        local .str, .len
-        postpone \{
-            .str db bytes
-            .len = $ - .str
-        \}
-        load_abi_arg arg_idx, .str
-        arg_idx = arg_idx + 1
-        load_abi_arg arg_idx, .len
-        arg_idx = arg_idx + 1
-}
-
 ; function call. since our compiler is single pass, our compiler writes rt_print("Hello, World!") as call_fn rt_write, "Hello, World!"
 macro call_fn func, [arg] {
     common
@@ -30,22 +16,27 @@ macro call_fn func, [arg] {
     forward
         if ~ arg eq
             define arg_handled 0
-            match first=,rest, arg \{
-                emit_str_arg arg
+            match =str(bytes), arg \{
+                local str_lbl, len_lbl
+                postpone \\{
+                    str_lbl db bytes
+                    len_lbl = $ - str_lbl
+                \\}
+                load_abi_arg arg_idx, str_lbl
+                arg_idx = arg_idx + 1
+                load_abi_arg arg_idx, len_lbl
+                arg_idx = arg_idx + 1
                 define arg_handled 1
             \}
             match =0, arg_handled \{
-                if arg eqtype ""
-                    emit_str_arg arg
-                else
-                    load_abi_arg arg_idx, arg
-                    arg_idx = arg_idx + 1
-                end if
+                load_abi_arg arg_idx, arg
+                arg_idx = arg_idx + 1
             \}
         end if
     common
         call func
 }
+
 
 ; register - index map
 macro load_abi_arg idx, val {
@@ -82,6 +73,14 @@ _exit:
 
 ; OPTIONAL RT FUNCTIONS
 ; -> if a program does not use luna, it can use x86_64 syscalls. These are just normal functions, but in the code they are called with an `rt_` prefix.
+
+; read(0)
+if used rt_read
+rt_read:
+    mov rax, 0
+    syscall
+    ret
+end if
 
 ; write(1)
 if used rt_write
