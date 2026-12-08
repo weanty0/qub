@@ -1,0 +1,4 @@
+fn main() -> i32
+    rt_write("Hello, World!");
+    return 0;
+end

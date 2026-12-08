@@ -2,7 +2,9 @@
 A language and a single-passthrough compiler. This project uses the [nob](https://github.com/tsoding/nob.h) build system.
 
 ### Getting Started
+Change the RUNTIMEDIR line in `env.h`, since its `<user>` since the example acts as a template!!!
 ```bash
+cp build/nob/env.h.example build/nob/env.h
 cc -o nob build/nob/nob.c
 ./nob
 ```
@@ -77,7 +79,8 @@ fn add(a: i32, b: i32) -> i32
 end
 
 fn main() -> i32
-    var x: i32 = add(2, 5)
+    var x: i32 = 0
+    x = add(2, 5)
     say(x)
     return 0
 end

@@ -1,4 +1,4 @@
-use "io"
+use "print"
 
 fn add(a: i32, b: i32) -> i32
     var r: i32 = a;

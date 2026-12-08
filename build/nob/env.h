@@ -1,4 +1,5 @@
 #define SRC "src/entry.c", "src/main.c"
 #define CC "cc"
-#define TARGET "build/bin/qub"
-#define BUILDFOLDERS "build/bin", "build/lib"
+#define TARGET "build/qub"
+#define RUNTIMEDIR "/home/theo/.local/share/qub/runtime"
+#define RUNTIMES "lib/rt/elf64.asm"
