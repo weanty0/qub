@@ -4,7 +4,7 @@ A language and a single-passthrough compiler. This project uses the [nob](https:
 ### Getting Started
 Change the RUNTIMEDIR line in `env.h`, since its `<user>` since the example acts as a template!!!
 ```bash
-cp build/nob/env.h.example build/nob/env.h
+cp build/nob/example.h build/nob/env.h
 cc -o nob build/nob/nob.c
 ./nob
 ```
