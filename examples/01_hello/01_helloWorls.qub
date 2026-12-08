@@ -1,4 +1,4 @@
 fn main() -> i32
-    rt_write("Hello, World!");
+    rt_write("Hello, World!", 10);
     return 0;
 end

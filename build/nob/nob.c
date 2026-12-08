@@ -29,9 +29,7 @@ int main(int argc, char **argv) {
     }
 
     if (strcmp(argv[1], "cleanup") == 0) {
-        nob_cmd_append(&cmd, "rm", "-rf");
-        nob_cmd_append(&cmd, BUILDFOLDERS);
-
+        nob_cmd_append(&cmd, "rm", "-rf", TARGET);
         if (!nob_cmd_run_sync_and_reset(&cmd)) return 1;
         return 0;
     }

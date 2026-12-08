@@ -4,32 +4,47 @@
 
 ; used for variables
 macro emit_data [ln] {
-    postpone {
+    postpone \{
         ln
-    }
+    \}
+}
+
+; headache
+macro emit_str_arg [bytes] {
+    common
+        local .str, .len
+        postpone \{
+            .str db bytes
+            .len = $ - .str
+        \}
+        load_abi_arg arg_idx, .str
+        arg_idx = arg_idx + 1
+        load_abi_arg arg_idx, .len
+        arg_idx = arg_idx + 1
 }
 
 ; function call. since our compiler is single pass, our compiler writes rt_print("Hello, World!") as call_fn rt_write, "Hello, World!"
-macro call_fn fn, [arg] {
+macro call_fn func, [arg] {
     common
         arg_idx = 0
     forward
-        if arg eqtype "" | arg eqtype "", 0
-            local .str, .len
-            postpone {
-                .str db arg
-                .len = $ - .str
-            }
-            load_abi_arg arg_idx, .str
-            arg_idx = arg_idx + 1
-            load_abi_arg arg_idx, .len
-            arg_idx = arg_idx + 1
-        else
-            load_abi_arg arg_idx, arg
-            arg_idx = arg_idx + 1
+        if ~ arg eq
+            define arg_handled 0
+            match first=,rest, arg \{
+                emit_str_arg arg
+                define arg_handled 1
+            \}
+            match =0, arg_handled \{
+                if arg eqtype ""
+                    emit_str_arg arg
+                else
+                    load_abi_arg arg_idx, arg
+                    arg_idx = arg_idx + 1
+                end if
+            \}
         end if
     common
-        call fn
+        call func
 }
 
 ; register - index map
