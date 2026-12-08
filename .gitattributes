@@ -1,2 +1,4 @@
 nob.h linguist-vendored
 nob.c linguist-vendored
+
+*.asm linguist-language=Assembly
